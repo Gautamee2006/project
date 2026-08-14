@@ -1,0 +1,37 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Task Management</title>
+    <link rel="stylesheet" href="{% static 'taskapp/style.css' %}">
+</head>
+<body>
+<header>
+    <div class="nav">
+        <a class="logo" href="{% url 'dashboard' %}">Task Management</a>
+        {% if user.is_authenticated %}
+        <div class="links">
+            <a href="{% url 'dashboard' %}">Dashboard</a>
+            {% if user.is_superuser or user.profile.role == 'admin' %}
+                <a href="{% url 'employee_list' %}">Employees</a>
+                <a href="{% url 'manager_list' %}">Managers</a>
+            {% endif %}
+            {% if user.is_superuser or user.profile.role == 'admin' or user.profile.role == 'manager' %}
+                <a href="{% url 'project_list' %}">Projects</a>
+            {% endif %}
+            <a href="{% url 'task_list' %}">Tasks</a>
+            <a href="{% url 'overdue_tasks' %}">Overdue</a>
+            <a href="{% url 'logout' %}">Logout</a>
+        </div>
+        {% endif %}
+    </div>
+</header>
+
+<main class="container">
+    {% for message in messages %}
+        <div class="message {{ message.tags }}">{{ message }}</div>
+    {% endfor %}
+    {% block content %}{% endblock %}
+</main>
+</body>
+</html>

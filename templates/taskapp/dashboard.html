@@ -1,0 +1,30 @@
+{% extends "taskapp/base.html" %}
+{% block content %}
+<h1>Dashboard</h1>
+<p>Welcome, <b>{{ user.username }}</b> | Role: <b>{{ role }}</b></p>
+
+<div class="cards">
+    <div class="card"><h3>Tasks</h3><strong>{{ task_count }}</strong></div>
+    <div class="card"><h3>Projects</h3><strong>{{ project_count }}</strong></div>
+    {% if role == "admin" %}
+    <div class="card"><h3>Employees</h3><strong>{{ employee_count }}</strong></div>
+    <div class="card"><h3>Managers</h3><strong>{{ manager_count }}</strong></div>
+    {% endif %}
+    <div class="card"><h3>Pending</h3><strong>{{ pending_count }}</strong></div>
+    <div class="card"><h3>Completed</h3><strong>{{ done_count }}</strong></div>
+    <div class="card"><h3>Overdue</h3><strong>{{ overdue_count }}</strong></div>
+</div>
+
+<div class="quick">
+    <h2>Quick Actions</h2>
+    {% if role == "admin" %}
+        <a class="button" href="{% url 'employee_add' %}">Add Employee</a>
+        <a class="button" href="{% url 'manager_add' %}">Add Manager</a>
+    {% endif %}
+    {% if role == "admin" or role == "manager" %}
+        <a class="button" href="{% url 'project_add' %}">Add Project</a>
+        <a class="button" href="{% url 'task_add' %}">Add Task</a>
+    {% endif %}
+    <a class="button" href="{% url 'task_list' %}">View Tasks</a>
+</div>
+{% endblock %}

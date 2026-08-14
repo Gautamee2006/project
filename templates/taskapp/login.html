@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Login - Task Management</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'taskapp/style.css' %}">
+</head>
+<body class="login-page">
+<div class="login-box">
+    <h1>Task Management</h1>
+    <p>Login to continue</p>
+
+    <form method="post">
+        {% csrf_token %}
+        {{ form.non_field_errors }}
+        <label>Username</label>
+        {{ form.username }}
+
+        <label>Password</label>
+        {{ form.password }}
+
+        <button type="submit">Login</button>
+    </form>
+
+    <div class="demo">
+        <b>Admin Demo</b><br>
+        Username: admin<br>
+        Password: admin123
+    </div>
+</div>
+</body>
+</html>

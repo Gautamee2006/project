@@ -1,0 +1,16 @@
+{% extends "taskapp/base.html" %}
+{% block content %}
+<h1>Assign Employee</h1>
+<p>Project: <b>{{ project.name }}</b></p>
+<form method="post" class="form-box">
+    {% csrf_token %}
+    <label>Select Employee</label>
+    <select name="employee" required>
+        <option value="">Select employee</option>
+        {% for employee in employees %}
+            <option value="{{ employee.id }}">{{ employee.username }}</option>
+        {% endfor %}
+    </select>
+    <button type="submit">Assign</button>
+</form>
+{% endblock %}

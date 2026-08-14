@@ -1,0 +1,18 @@
+{% extends "taskapp/base.html" %}
+{% block content %}
+<h1>Overdue Tasks</h1>
+<table>
+<tr><th>Title</th><th>Employee</th><th>Priority</th><th>Due Date</th><th>Status</th></tr>
+{% for task in tasks %}
+<tr>
+    <td>{{ task.title }}</td>
+    <td>{{ task.assigned_to|default:"-" }}</td>
+    <td>{{ task.priority }}</td>
+    <td>{{ task.due_date }}</td>
+    <td>{{ task.status }}</td>
+</tr>
+{% empty %}
+<tr><td colspan="5">No overdue tasks.</td></tr>
+{% endfor %}
+</table>
+{% endblock %}
